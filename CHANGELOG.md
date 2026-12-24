@@ -8,6 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### New Features
 
+#### Webhook event constants
+
+- **`message:*` events and `sms:data-received`** — `WebhookEvent` gains `MESSAGE_SENT` (`message:sent`), `MESSAGE_DELIVERED` (`message:delivered`), `MESSAGE_FAILED` (`message:failed`), `MESSAGE_CANCELLED` (`message:cancelled`), and `SMS_DATA_RECEIVED` (`sms:data-received`), each with a typed factory (`WebhookEvent::MESSAGE_SENT()`, etc.) accepted by `FromValue()`. The legacy `SMS_SENT`, `SMS_DELIVERED`, `SMS_FAILED`, and `SMS_CANCELLED` constants are marked `@deprecated` in favor of the `message:*` equivalents.
+
+## [2.6.4] - 2026-11-26
+
+### New Features
+
+#### Devices
+
+- **`DeviceState` enum** — `Device` now exposes an optional state (`State(): ?DeviceState`) parsed from the API response, with values `Active` and `Disabled` (`DeviceState::ACTIVE()` / `DeviceState::DISABLED()`, also via `DeviceState::FromValue()`).
+
+## [2.6.3] - 2026-10-17
+
+### New Features
+
+#### Messages
+
+- **`createdAt` on message state** — `MessageState::CreatedAt()` returns the API-provided creation timestamp when present (null otherwise).
+
+## [2.6.2] - 2026-09-28
+
+### New Features
+
 #### Outgoing MMS
 
 - **Outgoing MMS support** — pass an `MmsMessage` (instead of a text string) to `Message` or `MessageBuilder` to send an MMS with an optional subject, body, and attachments:
