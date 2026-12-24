@@ -493,6 +493,56 @@ final class ClientTest extends TestCase {
         $this->assertEquals('123', $result->ID());
     }
 
+    public function testWebhookEventValues(): void {
+        $this->assertSame('message:sent', WebhookEvent::MESSAGE_SENT);
+        $this->assertSame('message:delivered', WebhookEvent::MESSAGE_DELIVERED);
+        $this->assertSame('message:failed', WebhookEvent::MESSAGE_FAILED);
+        $this->assertSame('message:cancelled', WebhookEvent::MESSAGE_CANCELLED);
+
+        $this->assertSame('sms:received', WebhookEvent::SMS_RECEIVED);
+        $this->assertSame('sms:data-received', WebhookEvent::SMS_DATA_RECEIVED);
+        $this->assertSame('sms:sent', WebhookEvent::SMS_SENT);
+        $this->assertSame('sms:delivered', WebhookEvent::SMS_DELIVERED);
+        $this->assertSame('sms:failed', WebhookEvent::SMS_FAILED);
+        $this->assertSame('sms:cancelled', WebhookEvent::SMS_CANCELLED);
+
+        $this->assertSame('message:sent', WebhookEvent::MESSAGE_SENT()->Value());
+        $this->assertSame('message:delivered', WebhookEvent::MESSAGE_DELIVERED()->Value());
+        $this->assertSame('message:failed', WebhookEvent::MESSAGE_FAILED()->Value());
+        $this->assertSame('message:cancelled', WebhookEvent::MESSAGE_CANCELLED()->Value());
+
+        $this->assertSame('message:sent', WebhookEvent::FromValue(WebhookEvent::MESSAGE_SENT)->Value());
+        $this->assertSame('sms:sent', WebhookEvent::FromValue(WebhookEvent::SMS_SENT)->Value());
+        $this->assertSame('sms:data-received', WebhookEvent::SMS_DATA_RECEIVED()->Value());
+        $this->assertSame('sms:data-received', WebhookEvent::FromValue(WebhookEvent::SMS_DATA_RECEIVED)->Value());
+    }
+
+    public function testWebhookEventFromValueRejectsUnknown(): void {
+        $this->expectException(InvalidArgumentException::class);
+        WebhookEvent::FromValue('message:unknown');
+    }
+
+    public function testRegisterWebhookMessageEvent(): void {
+        $webhook = new Webhook(WebhookEvent::MESSAGE_SENT(), 'https://example.com/webhook');
+
+        $responseMock = self::mockResponse(
+            '{"id":"123","event":"message:sent","url":"https://example.com/webhook"}',
+            201,
+            ['Content-Type' => 'application/json']
+        );
+
+        $this->mockClient->addResponse($responseMock);
+
+        $result = $this->client->RegisterWebhook($webhook);
+        $req = $this->mockClient->getLastRequest();
+        $this->assertEquals('POST', $req->getMethod());
+        $this->assertEquals('/3rdparty/v1/webhooks', $req->getUri()->getPath());
+        $this->assertStringContainsString('"event":"message:sent"', (string) $req->getBody());
+
+        $this->assertEquals('123', $result->ID());
+        $this->assertSame('message:sent', $result->Event()->Value());
+    }
+
     public function testDeleteWebhook(): void {
         $responseMock = self::mockResponse('', 204);
 

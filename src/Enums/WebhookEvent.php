@@ -4,10 +4,27 @@ namespace AndroidSmsGateway\Enums;
 
 final class WebhookEvent {
     public const SMS_RECEIVED = 'sms:received';
+    public const SMS_DATA_RECEIVED = 'sms:data-received';
+    /**
+     * @deprecated Use MESSAGE_SENT instead.
+     */
     public const SMS_SENT = 'sms:sent';
+    /**
+     * @deprecated Use MESSAGE_DELIVERED instead.
+     */
     public const SMS_DELIVERED = 'sms:delivered';
+    /**
+     * @deprecated Use MESSAGE_FAILED instead.
+     */
     public const SMS_FAILED = 'sms:failed';
+    /**
+     * @deprecated Use MESSAGE_CANCELLED instead.
+     */
     public const SMS_CANCELLED = 'sms:cancelled';
+    public const MESSAGE_SENT = 'message:sent';
+    public const MESSAGE_DELIVERED = 'message:delivered';
+    public const MESSAGE_FAILED = 'message:failed';
+    public const MESSAGE_CANCELLED = 'message:cancelled';
     public const SYSTEM_PING = 'system:ping';
     public const APP_STARTED = 'app:started';
     public const MMS_RECEIVED = 'mms:received';
@@ -19,10 +36,15 @@ final class WebhookEvent {
 
     private const _ALL_ = [
         self::SMS_RECEIVED,
+        self::SMS_DATA_RECEIVED,
         self::SMS_SENT,
         self::SMS_DELIVERED,
         self::SMS_FAILED,
         self::SMS_CANCELLED,
+        self::MESSAGE_SENT,
+        self::MESSAGE_DELIVERED,
+        self::MESSAGE_FAILED,
+        self::MESSAGE_CANCELLED,
         self::SYSTEM_PING,
         self::APP_STARTED,
         self::MMS_RECEIVED,
@@ -47,6 +69,10 @@ final class WebhookEvent {
         return new self(self::SMS_RECEIVED);
     }
 
+    public static function SMS_DATA_RECEIVED(): self {
+        return new self(self::SMS_DATA_RECEIVED);
+    }
+
     public static function SMS_SENT(): self {
         return new self(self::SMS_SENT);
     }
@@ -61,6 +87,22 @@ final class WebhookEvent {
 
     public static function SMS_CANCELLED(): self {
         return new self(self::SMS_CANCELLED);
+    }
+
+    public static function MESSAGE_SENT(): self {
+        return new self(self::MESSAGE_SENT);
+    }
+
+    public static function MESSAGE_DELIVERED(): self {
+        return new self(self::MESSAGE_DELIVERED);
+    }
+
+    public static function MESSAGE_FAILED(): self {
+        return new self(self::MESSAGE_FAILED);
+    }
+
+    public static function MESSAGE_CANCELLED(): self {
+        return new self(self::MESSAGE_CANCELLED);
     }
 
     public static function SYSTEM_PING(): self {
